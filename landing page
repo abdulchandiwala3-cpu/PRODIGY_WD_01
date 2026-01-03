@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attractive Multi-Page Style Navigation</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+
+        /* Navigation Bar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: #2b2b2b; /* Dark Grey */
+            padding: 18px 0;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+            z-index: 1000;
+        }
+
+        nav.scrolled {
+            background-color: #1f1f1f;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: color 0.3s, background-color 0.3s, transform 0.2s;
+        }
+
+        nav ul li a:hover {
+            background-color: #00d4ff;
+            color: #000;
+            transform: scale(1.15);
+        }
+
+        /* Page Sections */
+        section {
+            padding: 120px 40px;
+            height: 100vh;
+        }
+
+        #home { background: #2d2d2d; color: white; }
+        #about { background: #fff3cd; }
+        #services { background: #d1ecf1; }
+        #contact { background: #f8d7da; }
+
+        h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+        p {
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home">
+        <h1>This is the Home Page</h1>
+        <p>Welcome! Scroll to see the navigation bar change color.</p>
+    </section>
+
+    <section id="about">
+        <h1>This is the About Page</h1>
+        <p>Here is some information about us.</p>
+    </section>
+
+    <section id="services">
+        <h1>This is the Services Page</h1>
+        <p>These are the services we provide.</p>
+    </section>
+
+    <section id="contact">
+        <h1>This is the Contact Page</h1>
+        <p>Contact us for more information.</p>
+    </section>
+
+
+    <script>
+        const navbar = document.getElementById("navbar");
+
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > 60) {
+                navbar.classList.add("scrolled");
+            } else {
+                navbar.classList.remove("scrolled");
+            }
+        });
+    </script>
+
+</body>
+</html>
